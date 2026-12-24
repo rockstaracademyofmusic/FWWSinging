@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ประกวดเต้น โรงเรียนเฟื่องฟ้าวิทยา</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chonburi@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/anuphan@5/index.css">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-contest="dance" data-next="ทีมถัดไป">
+<header id="bar">
+  <img class="logo" src="logo.png" alt="">
+  <div class="ttl"><p>โรงเรียนเฟื่องฟ้าวิทยา</p><h1 id="title">ประกวดเต้น</h1></div>
+  <a class="home" href="./" aria-label="หน้าหลัก" title="หน้าหลัก"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 11 12 3.500 20.500 11M6 9v11h12V9M10 20v-6h4v6"/></svg></a>
+</header>
+<main>
+  <p id="load" style="padding:40px;text-align:center" role="status">กำลังโหลด</p>
+  <section id="board" hidden>
+    <div class="bh"><h2 id="bstate">คะแนนระหว่างแข่ง</h2><p id="binfo" role="status"></p></div>
+    <ol id="rows"></ol>
+  </section>
+  <section id="login" hidden>
+    <p id="wl">สำหรับกรรมการ แตะชื่อเพื่อให้คะแนน</p>
+    <div class="who" id="who" role="group" aria-labelledby="wl"></div>
+    <p class="err" id="lerr" role="alert"></p>
+  </section>
+  <section id="score" hidden><div class="people" id="people"></div><div class="sheet" id="sheet"></div></section>
+</main>
+<script src="app.js?v=1"></script>
+</body>
+</html>
