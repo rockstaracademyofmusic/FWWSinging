@@ -1,1 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ประกวดร้องเพลง</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chonburi@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/anuphan@5/index.css">
+<style>
+:root{--ink:#10312b;--soft:#4d6862;--bg:#eaf3ef;--line:#c5d8d1;--pink:#c9175a;--yellow:#ffc52e;
+--display:"Chonburi","Noto Serif Thai",serif;--body:"Anuphan Variable","Noto Sans Thai","Leelawadee UI",Thonburi,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+body.dark{background:var(--ink);color:#fff}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+header :focus-visible{outline-color:#fff}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.5;overflow-wrap:anywhere}
+.demo{background:var(--yellow);color:var(--ink);text-align:center;padding:6px 16px;font-size:15px}
+header{background:var(--ink);color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+h1{font-size:24px;flex:1 1 180px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{background:none;border:1px solid #6d8c84;color:#fff;border-radius:6px;padding:7px 14px;min-height:44px}
+nav button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+.btn{border:1px solid var(--ink);background:#fff;border-radius:6px;padding:9px 20px;min-height:48px}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:600}
+.muted{color:var(--soft)}
+.err{color:#a80f35;font-weight:600}
 
+#login{max-width:420px;margin:8vh auto;padding:0 20px}
+#login h2{font-size:34px;margin-bottom:18px}
+.who{display:grid;gap:8px;margin:8px 0 20px}
+.who button,.people button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:10px 16px;min-height:50px;text-align:left}
+.who button[aria-pressed=true],.people button[aria-current=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#pin{width:100%;min-height:50px;border:1px solid #829c94;border-radius:6px;background:#fff;padding:8px 16px;font-size:22px;letter-spacing:.2em;margin:6px 0 14px}
+#login .main{width:100%}
+
+#score{max-width:1100px;margin:auto;padding:24px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
+#score>*{min-width:0}
+.people{display:grid;gap:8px}
+.people button{width:100%}
+.people b{display:block;font-weight:600;overflow-wrap:anywhere}
+.people span{font-size:14px;color:var(--soft)}
+.people [aria-current=true] span{color:#c4dad3}
+.sheet{background:#fff;border-radius:10px;padding:22px 26px}
+.sheet h2{font-size:27px}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.crit label{font-weight:600}
+.box{white-space:nowrap}
+.box input{width:76px;min-height:44px;text-align:center;font-weight:600;font-size:20px;border:1px solid #829c94;border-radius:6px;background:#fff}
+.max{display:inline-block;width:38px;text-align:right}
+.crit input[type=range]{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:var(--pink)}
+.save{position:sticky;bottom:0;background:#fff;padding:14px 0 4px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.save .t{font:34px/1.4 var(--display);color:var(--pink);font-variant-numeric:tabular-nums}
+.save .t small{font:15px var(--body);color:var(--soft)}
+.save .main{margin-left:auto}
+.save p{flex-basis:100%;min-height:27px;font-size:15px}
+
+#board{max-width:1400px;margin:auto;padding:clamp(12px,2.4vh,30px) 28px}
+.bh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin-bottom:clamp(8px,1.6vh,18px)}
+.bh h2{font-size:clamp(26px,4.6vh,50px)}
+.bh p{color:#c4dad3}
+#rows{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1.1vh,12px)}
+#rows li{display:grid;grid-template-columns:1.6em 3em minmax(0,1fr) auto;gap:.5em;align-items:center;background:#fff;color:var(--ink);border-radius:8px;padding:0 clamp(14px,2vw,30px);min-height:clamp(66px,11.6vh,124px);font-size:clamp(18px,3.1vh,34px);line-height:1.4}
+#rows li.first{background:var(--yellow)}
+#rows li.none{background:#1f473f;color:#d5e5e0}
+.rk,.sc{font-family:var(--display);font-size:1.6em;line-height:1.4;font-variant-numeric:tabular-nums}
+.rk{text-align:center}
+.mv{font-size:.72em;font-weight:700;white-space:nowrap}
+.up{color:#0b6b45}.down{color:#b01238}
+.n{font-weight:600;overflow-wrap:anywhere}
+.n small{display:block;font-size:max(14px,.56em);font-weight:400}
+@media(max-width:800px){#score{grid-template-columns:1fr;padding:14px}.people{display:flex;overflow-x:auto;padding:4px}.people button{flex:0 0 200px}.sheet{padding:18px 16px}.sheet h2{font-size:23px}header{padding:10px 14px}nav button{padding:7px 11px}
+.save{gap:6px 8px}.save .btn{padding:9px 12px}.save .t{font-size:28px}
+#board{padding:14px}#rows li{font-size:17px;grid-template-columns:1.5em minmax(0,1fr) auto;gap:4px 8px;padding:8px 12px}.mv{grid-column:3;grid-row:2;text-align:right}.mv:empty{display:none}.rk{grid-row:1/3}.n{grid-row:1/3;grid-column:2}.sc{grid-column:3;grid-row:1}}
+</style>
+</head>
+<body>
+<p class="demo" id="demo" hidden>โหมดทดลอง ยังไม่ได้ต่อกับ Google Sheet คะแนนจะไม่ถูกบันทึก ใส่ PIN อะไรก็ได้</p>
+<header id="bar" hidden>
+  <h1 id="title"></h1>
+  <nav aria-label="เมนูหลัก">
+    <button id="toScore" aria-pressed="true">ให้คะแนน</button>
+    <button id="toBoard" aria-pressed="false">กระดานอันดับ</button>
+    <button id="out">ออกจากระบบ</button>
+  </nav>
+</header>
+<main>
+  <form id="login" hidden>
+    <h2 id="lt"></h2>
+    <p id="wl">เลือกชื่อกรรมการ</p><div class="who" id="who" role="group" aria-labelledby="wl"></div>
+    <label for="pin">รหัส PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+    <button class="btn main" id="enter">เข้าสู่ระบบ</button>
+    <p class="err" id="lerr" role="alert"></p>
+  </form>
+  <p id="load" style="padding:40px;text-align:center" role="status">กำลังโหลด</p>
+  <section id="score" hidden><div class="people" id="people"></div><div class="sheet" id="sheet"></div></section>
+  <section id="board" hidden>
+    <div class="bh"><h2 id="bstate">คะแนนระหว่างแข่ง</h2><p id="binfo" role="status"></p></div>
+    <ol id="rows"></ol>
+  </section>
+</main>
+<script>
+/* ใช้บน GitHub Pages: วางลิงก์เว็บแอปของ Apps Script (ลงท้ายด้วย /exec) ระหว่างเครื่องหมาย ' ' */
+const API_URL='https://script.google.com/macros/s/AKfycbzsrNqCM2UpThenFDrNPFO42V3j162NI8jJpL77MYEGzaUsSaZ-noQEhv0s9h8KqNvb/exec';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inGas=typeof google!=='undefined'&&google.script&&google.script.run, live=inGas||API_URL;
+
+/* เรียก Apps Script */
+async function post(fn,args){
+  let r;
+  // ส่งเป็นข้อความธรรมดา เพื่อไม่ให้เบราว์เซอร์ส่ง preflight ซึ่ง Apps Script ไม่รองรับ
+  try{r=await (await fetch(API_URL,{method:'POST',body:JSON.stringify({fn,args})})).json()}
+  catch(e){throw new Error('ติดต่อ Google Sheet ไม่ได้ ตรวจอินเทอร์เน็ตและลิงก์ API_URL')}
+  if(r.error)throw new Error(r.error);
+  return r.data;
+}
+const call=(fn,...a)=>inGas
+  ?new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>no(new Error(String(e&&e.message||e).replace(/^(\w*Error|Exception): /,''))))[fn](...a))
+  :API_URL?post(fn,a):Promise.resolve().then(()=>demo[fn](...a));
+
+/* ข้อมูลจำลอง ใช้เฉพาะเมื่อเปิดไฟล์นี้โดยไม่ผ่าน Apps Script */
+const store={};
+const demo={
+  people:[1,2,3,4,5,6].map(no=>({no,name:'นักเรียนตัวอย่าง '+no,song:''})),
+  judges:['กรรมการ 1','กรรมการ 2','กรรมการ 3'],
+  criteria:[['น้ำเสียง ความไพเราะของเสียง',20],['การถ่ายทอดอารมณ์ของเพลง',20],['จังหวะ ทำนอง ถูกต้อง',20],['อักขรวิธีถูกต้อง',10],['เทคนิคการขับร้อง',10],['บุคลิก ลีลา อารมณ์',10],['ความยากง่ายของเพลง',10]].map(([name,max])=>({name,max})),
+  getLogin(){return{title:'ประกวดร้องเพลง',judges:this.judges}},
+  login(j){return{title:'ประกวดร้องเพลง',people:this.people,criteria:this.criteria,mine:{...store[j]}}},
+  saveScore(j,p,no,values){(store[j]??={})[no]=values;return{no,values}},
+  getBoard(){
+    const add=a=>a.reduce((x,y)=>x+y,0);
+    const rows=this.people.map(p=>{const g=this.judges.map(j=>store[j]?.[p.no]).filter(Boolean),m=f=>add(g.map(f))/g.length;
+      return{...p,done:g.length,avg:g.length?m(add):null,key:g.length?[m(add),...[0,1,2].map(i=>m(v=>v[i]))]:[-1],rank:null,tie:false}});
+    const cmp=(a,b)=>{for(let i=0;i<4;i++)if(a.key[i]!==b.key[i])return(b.key[i]??0)-(a.key[i]??0);return 0};
+    rows.sort((a,b)=>cmp(a,b)||a.no-b.no).forEach((r,i)=>{if(!r.done)return;const u=rows[i-1];r.rank=u&&!cmp(u,r)?u.rank:i+1;if(u&&u.avg===r.avg)r.tie=u.tie=true});
+    return{judges:3,final:rows.every(r=>r.done===3),rows};
+  }
+};
+
+let me=null,data=null,cur=null,draft={},busy=false,pick=null;
+const SKEY='sing-session';
+const keep=()=>{try{me?sessionStorage.setItem(SKEY,JSON.stringify({me,draft})):sessionStorage.removeItem(SKEY)}catch(e){}};
+const total=v=>v.reduce((a,b)=>a+(b??0),0);
+const val=no=>draft[no]||data.mine[no]||data.criteria.map(()=>null);
+
+/* เข้าสู่ระบบ */
+async function showLogin(msg=''){
+  me=data=null;boardOn=0;keep();$('bar').hidden=$('score').hidden=$('board').hidden=true;document.body.classList.remove('dark');
+  $('load').hidden=false;$('login').hidden=true;$('load').textContent='กำลังโหลด';
+  try{
+    const r=await call('getLogin');
+    $('lt').textContent=r.title;pick=null;$('pin').value='';
+    $('who').innerHTML=r.judges.map(j=>`<button type="button" aria-pressed="false" data-j="${esc(j)}">${esc(j)}</button>`).join('');
+    $('lerr').textContent=msg;$('load').hidden=true;$('login').hidden=false;
+  }catch(e){$('load').textContent='โหลดไม่สำเร็จ: '+e.message}
+}
+$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.j;
+  $('who').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('pin').focus()};
+$('login').onsubmit=async e=>{
+  e.preventDefault();
+  if(!pick)return $('lerr').textContent='เลือกชื่อกรรมการก่อน';
+  if(!$('pin').value)return $('lerr').textContent='ใส่รหัส PIN';
+  $('enter').disabled=true;$('enter').textContent='กำลังเข้าสู่ระบบ';$('lerr').textContent='';
+  try{draft={};await enter({j:pick,p:$('pin').value})}catch(x){$('lerr').textContent=x.message}
+  $('enter').disabled=false;$('enter').textContent='เข้าสู่ระบบ';
+};
+async function enter(m){
+  data=await call('login',m.j,m.p);me=m;keep();
+  $('title').textContent=data.title;$('login').hidden=$('load').hidden=true;$('bar').hidden=false;
+  cur=(data.people.find(p=>!data.mine[p.no])||data.people[0]).no;show(false);
+}
+$('out').onclick=()=>{
+  const b=$('out');
+  if(Object.keys(draft).length&&!b.dataset.ok){b.dataset.ok=1;b.textContent='มีคะแนนยังไม่บันทึก กดอีกครั้งเพื่อออก';setTimeout(()=>{delete b.dataset.ok;b.textContent='ออกจากระบบ'},5000);return}
+  delete b.dataset.ok;b.textContent='ออกจากระบบ';draft={};showLogin();
+};
+
+/* ให้คะแนน */
+function drawPeople(){
+  $('people').innerHTML=data.people.map(p=>{const m=data.mine[p.no];
+    return `<button data-no="${p.no}" aria-current="${p.no===cur}"><b>${p.no}. ${esc(p.name)}</b><span>${draft[p.no]?'ยังไม่บันทึก':m?'บันทึกแล้ว '+total(m)+' คะแนน':'ยังไม่ให้คะแนน'}</span></button>`}).join('');
+}
+function drawSheet(msg=''){
+  const p=data.people.find(x=>x.no===cur),v=val(cur),full=data.criteria.reduce((a,c)=>a+c.max,0);
+  $('sheet').innerHTML=`<p class="muted">${esc(me.j)} กำลังให้คะแนน</p><h2>${esc(p.name)}</h2>${p.song?`<p>เพลง ${esc(p.song)}</p>`:''}
+  ${data.criteria.map((c,i)=>`<div class="crit"><label for="n${i}">${i+1}. ${esc(c.name)}</label><span class="box"><input id="n${i}" type="number" inputmode="decimal" min="0" max="${c.max}" step="0.5" data-i="${i}" value="${v[i]??''}" placeholder="–"><span class="max">/ ${c.max}</span></span>
+  <input type="range" min="0" max="${c.max}" step="0.5" data-i="${i}" value="${v[i]??0}" aria-label="เลื่อนให้คะแนน ${esc(c.name)}"></div>`).join('')}
+  <div class="save"><span class="t"><span id="tot"></span> <small>/ ${full}</small></span><button class="btn" id="next">คนถัดไป</button><button class="btn main" id="save"></button><p id="msg" role="status"></p></div>`;
+  $('next').hidden=data.people[data.people.length-1].no===cur;
+  drawSave(msg);
+}
+function drawSave(msg='',bad=false){
+  const v=val(cur),left=v.filter(x=>x===null).length;
+  $('tot').textContent=total(v);
+  $('save').textContent=busy?'กำลังบันทึก':data.mine[cur]?'บันทึกการแก้ไข':'บันทึกคะแนน';
+  $('save').disabled=busy||!draft[cur]||left>0;
+  $('msg').className=bad?'err':'muted';
+  $('msg').textContent=msg||(draft[cur]?(left?`เหลืออีก ${left} ข้อจึงจะบันทึกได้`:'กรอกครบแล้ว อย่าลืมกดบันทึก'):data.mine[cur]?'บันทึกแล้ว':'');
+}
+$('people').onclick=e=>{const b=e.target.closest('[data-no]');if(b&&!busy){cur=+b.dataset.no;drawPeople();drawSheet()}};
+$('sheet').oninput=e=>{
+  const i=e.target.dataset.i;if(i===undefined||busy)return;
+  const v=[...val(cur)];v[i]=e.target.value===''?null:Math.min(data.criteria[i].max,Math.max(0,Math.round(+e.target.value*2)/2));
+  draft[cur]=v;keep();
+  $('sheet').querySelectorAll(`input[data-i="${i}"]`).forEach(x=>{if(x!==e.target)x.value=v[i]??(x.type==='range'?0:'')});
+  drawPeople();drawSave();
+};
+$('sheet').onchange=e=>{const i=e.target.dataset.i;if(i!==undefined&&e.target.type==='number')e.target.value=val(cur)[i]??''};
+$('sheet').onclick=async e=>{
+  if(busy)return;
+  if(e.target.id==='next'){cur=data.people[data.people.findIndex(p=>p.no===cur)+1].no;drawPeople();drawSheet();scrollTo(0,0)}
+  if(e.target.id!=='save')return;
+  const no=cur,inputs=$('sheet').querySelectorAll('input');
+  busy=true;inputs.forEach(x=>x.disabled=true);drawSave('กำลังส่งคะแนน');
+  let err='';
+  try{const r=await call('saveScore',me.j,me.p,no,draft[no]);data.mine[no]=r.values;delete draft[no];keep()}
+  catch(x){err='บันทึกไม่สำเร็จ: '+x.message+' คะแนนที่กรอกยังอยู่ กดบันทึกได้อีกครั้ง'}
+  busy=false;inputs.forEach(x=>x.disabled=false);drawPeople();drawSave(err||'บันทึกแล้ว',!!err);
+};
+
+/* กระดานอันดับ: ดึงข้อมูลใหม่ทุก 4 วินาที */
+let boardOn=0,prev={},moves={},sig='';
+function drawBoard(b){
+  const s=JSON.stringify(b);if(s===sig)return;
+  const first=!sig;sig=s;
+  const ol=$('rows'),old={};[...ol.children].forEach(li=>old[li.dataset.no]=li.getBoundingClientRect().top);
+  moves={};
+  b.rows.forEach(r=>{const p=prev[r.no];if(!first&&p&&r.rank&&p!==r.rank)moves[r.no]=p-r.rank;prev[r.no]=r.rank});
+  $('bstate').textContent=b.final?'ผลสุดท้าย':'คะแนนระหว่างแข่ง';
+  ol.innerHTML=b.rows.map(r=>{const m=moves[r.no];return `<li data-no="${r.no}" class="${r.rank===1?'first':r.rank?'':'none'}">
+    <span class="rk">${r.rank??'–'}</span><span class="mv ${m>0?'up':'down'}">${m?`${m>0?'▲':'▼'} ${Math.abs(m)}`:''}</span>
+    <span class="n">${esc(r.name)}<small>${r.song?'เพลง '+esc(r.song)+' · ':''}กรรมการให้คะแนนแล้ว ${r.done}/${b.judges}${r.tie?' · คะแนนเท่ากัน ดูเกณฑ์ข้อ 1–3':''}</small></span>
+    <span class="sc">${r.avg===null?'–':r.avg.toFixed(2)}</span></li>`}).join('');
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)[...ol.children].forEach(li=>{
+    const d=(old[li.dataset.no]??NaN)-li.getBoundingClientRect().top;
+    if(d)li.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,0,.2,1)'})});
+}
+async function poll(id){
+  if(boardOn!==id)return;
+  try{const b=await call('getBoard',me.j,me.p);if(boardOn!==id)return;drawBoard(b);$('binfo').textContent='อัปเดตล่าสุด '+new Date().toLocaleTimeString('th-TH')}
+  catch(e){if(boardOn!==id)return;$('binfo').textContent='เชื่อมต่อไม่ได้ กำลังลองใหม่ ('+e.message+')'}
+  setTimeout(()=>poll(id),4000);
+}
+function show(board){
+  $('score').hidden=board;$('board').hidden=!board;document.body.classList.toggle('dark',board);
+  $('toScore').setAttribute('aria-pressed',!board);$('toBoard').setAttribute('aria-pressed',board);
+  if(board){sig='';prev={};$('rows').innerHTML='';$('binfo').textContent='กำลังโหลด';poll(boardOn=Date.now()+Math.random())}
+  else{boardOn=0;drawPeople();drawSheet()}
+}
+$('toScore').onclick=()=>show(false);$('toBoard').onclick=()=>{if(!boardOn)show(true)};
+
+(async()=>{
+  $('demo').hidden=!!live;
+  let s=null;try{s=JSON.parse(sessionStorage.getItem(SKEY))}catch(e){}
+  if(s&&s.me){try{draft=s.draft||{};await enter(s.me);return}catch(e){draft={};return showLogin(e.message)}}
+  showLogin();
+})();
+</script>
+</body>
+</html>
