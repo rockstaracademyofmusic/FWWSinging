@@ -71,7 +71,7 @@ function drawSheet(msg=''){
 function drawSave(msg='',bad=false){
   const v=val(cur),left=v.filter(x=>x===null).length;
   $('tot').textContent=total(v);
-  $('save').textContent=busy?'กำลังบันทึก':data.mine[cur]?'บันทึกการแก้ไข':'บันทึกคะแนน';
+  $('save').textContent=busy?'กำลังบันทึก':left===0&&!total(v)?'ลบคะแนน':data.mine[cur]?'บันทึกการแก้ไข':'บันทึกคะแนน';
   $('save').disabled=busy||!draft[cur]||left>0;
   $('msg').className=bad?'err':'muted';
   $('msg').textContent=msg||(draft[cur]?(left?`เหลืออีก ${left} ข้อจึงจะบันทึกได้`:'กรอกครบแล้ว อย่าลืมกดบันทึก'):data.mine[cur]?'บันทึกแล้ว':'');
@@ -94,10 +94,11 @@ $('sheet').onclick=async e=>{
   if(e.target.id!=='save')return;
   const no=cur,inputs=$('sheet').querySelectorAll('input');
   busy=true;inputs.forEach(x=>x.disabled=true);drawSave('กำลังส่งคะแนน');
-  let err='';
-  try{const r=await call('saveScore',me.j,'',no,draft[no]);data.mine[no]=r.values;delete draft[no];keep()}
+  let err='',done='บันทึกแล้ว';
+  try{const r=await call('saveScore',me.j,'',no,draft[no]);if(total(r.values))data.mine[no]=r.values;else{delete data.mine[no];done='ลบคะแนนแล้ว'}
+    delete draft[no];keep()}
   catch(x){err='บันทึกไม่สำเร็จ: '+x.message+' คะแนนที่กรอกยังอยู่ กดบันทึกได้อีกครั้ง'}
-  busy=false;inputs.forEach(x=>x.disabled=false);drawPeople();drawSave(err||'บันทึกแล้ว',!!err);if(!err)refresh();
+  busy=false;inputs.forEach(x=>x.disabled=false);drawPeople();if(done==='ลบคะแนนแล้ว')drawSheet(done);else drawSave(err||done,!!err);if(!err)refresh();
 };
 
 /* กระดานอันดับ: ดึงข้อมูลใหม่ทุก 4 วินาที */
